@@ -1,0 +1,127 @@
+/* ==========================================================================
+   Project overrides for the DigiMart theme (loaded after main.css).
+   Keep theme files untouched; put fixes here.
+   ========================================================================== */
+
+/* ---------- Global: never allow horizontal page scroll ---------- */
+html, body { max-width: 100%; overflow-x: clip; } /* clip (not hidden) keeps position:sticky working */
+img { max-width: 100%; height: auto; }
+
+/* ---------- Product card ---------- */
+.product-item { height: 100%; display: flex; flex-direction: column; }
+.product-item__content { flex-grow: 1; display: flex; flex-direction: column; }
+.product-item__content .product_item_footer { margin-top: auto; }
+.product-item__thumb img.cover-img { width: 100%; height: 100%; object-fit: cover; }
+
+/* The theme switches cards to a squeezed side-by-side layout at 424–575px. Keep them stacked. */
+@media (max-width: 575.98px) {
+    .product-item { display: flex; flex-direction: column; }
+    .product-item__thumb { height: auto; aspect-ratio: 16 / 9; }
+    .product-item__thumb img.cover-img { height: 100%; }
+}
+
+/* ---------- Products listing toolbar ---------- */
+.products-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.products-toolbar .common-tab { flex-wrap: wrap; }
+/* Sorting: pills on tablets/desktop, a select on phones (no clipped labels). */
+.products-sort-select { display: none; }
+.products-sort-select select { min-width: 190px; height: 42px; padding: 0 36px 0 14px; }
+@media (max-width: 767.98px) {
+    .products-sort-tabs { display: none !important; }
+    .products-sort-select { display: block; }
+    .products-toolbar { justify-content: space-between; }
+}
+
+/* Mobile "Filters" toggle (sidebar is hidden by the theme below 992px until .show). */
+.filters-toggle { display: none; }
+@media (max-width: 991.98px) {
+    .filters-toggle { display: inline-flex; align-items: center; gap: 8px; }
+    .all-product .filter-sidebar { margin-bottom: 24px; }
+}
+
+/* ---------- Pagination wraps on small screens ---------- */
+.common-pagination { flex-wrap: wrap; gap: 6px; }
+
+/* ---------- Blog cards ---------- */
+.post-item__thumb { aspect-ratio: 16 / 9; max-height: none; }
+.post-item__thumb .link { display: block; width: 100%; height: 100%; }
+.post-item__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.blog-details-content__thumb { width: 100%; height: auto; aspect-ratio: 16 / 9; max-height: 460px; }
+
+/* ---------- Product details ---------- */
+.wsus__product_details_img img { aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+
+/* ---------- Section-level page loader for in-place navigation ---------- */
+.page-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; z-index: 99999; background: var(--colorPrimary, #0a29ff); transition: width .2s ease, opacity .3s ease; opacity: 0; }
+.page-progress.is-active { opacity: 1; }
+
+/* ---------- Cart buttons rendered as <button> inside forms ---------- */
+.product_item_footer form { display: inline-flex; }
+.product_item_footer button.product_cart { background: transparent; padding: 0; }
+.product_item_footer .btn-outline-light { flex: 1; margin-left: 12px; }
+.wsus__sidebar_licence .button_area form { margin: 0; }
+.wsus__sidebar_licence button.add_cart { cursor: pointer; }
+
+/* ---------- Slider arrows: keep them inside the viewport on narrower desktops ---------- */
+@media (max-width: 1399.98px) {
+    .selling-product .slick-next { right: 4px; }
+    .selling-product .slick-arrow:not(.slick-next) { left: 4px; }
+}
+
+/* ---------- Newsletter (footer) ---------- */
+/* The theme draws the envelope icon at left:20px; push the text past it. */
+.subscription_right form input { padding-left: 62px; }
+.subscription_right form::after { top: 50%; transform: translateY(-50%); left: 20px; width: 26px; height: 26px; pointer-events: none; }
+.subscription_right form button[disabled] { opacity: .7; cursor: wait; }
+.subscription_right .newsletter-feedback { margin: 10px 0 0; min-height: 1.5em; font-weight: 500; color: #fff; }
+.subscription_right .newsletter-feedback.is-success::before { content: "✓ "; }
+.subscription_right .newsletter-feedback.is-error { color: #ffe1e1; }
+@media (max-width: 575.98px) {
+    .subscription_right form input { padding-right: 20px; }
+    .subscription_right form button { position: static; width: 100%; margin-top: 10px; }
+    .subscription_right form::after { top: 31px; }
+}
+
+/* ---------- Product details: hero image ---------- */
+.product-hero { position: relative; overflow: hidden; border-radius: 12px; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; background: #eef1f6; margin-bottom: 24px; }
+.product-hero::before { content: ""; position: absolute; inset: -20px; background: var(--hero-bg) center / cover no-repeat; filter: blur(24px) saturate(1.1); opacity: .55; }
+/* Never upscale: show at natural size (max 100%); large uploads fill the box. */
+.product-hero__img { position: relative; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; border-radius: 8px; box-shadow: 0 12px 40px rgba(0, 0, 0, .18); }
+.wsus__product_details_img img { aspect-ratio: auto; }
+
+/* ---------- Product details: price + buy buttons ---------- */
+.price-box { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 4px 12px; color: #fff; margin: 4px 0 18px; }
+.price-box__current { font-size: clamp(2.5rem, 2rem + 2vw, 3.5rem); font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+.price-box__currency { font-size: .5em; font-weight: 600; vertical-align: .75em; margin-right: 2px; }
+.price-box__old { font-size: 1.1rem; text-decoration: line-through; opacity: .7; }
+.price-box__badge { font-size: .8rem; font-weight: 700; background: #fff; color: var(--colorPrimary, #0a29ff); padding: 3px 8px; border-radius: 999px; }
+.buy-actions { display: grid; gap: 12px; margin: 24px 0 20px; }
+.buy-actions form { margin: 0; }
+.buy-btn { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; height: 52px; border-radius: 8px; font-size: 16px; font-weight: 600; border: 2px solid #fff; transition: .2s; cursor: pointer; }
+.buy-btn i { font-size: 20px; }
+.buy-btn--solid { background: #fff; color: var(--colorPrimary, #0a29ff); }
+.buy-btn--solid:hover { background: transparent; color: #fff; }
+.buy-btn--outline { background: transparent; color: #fff; }
+.buy-btn--outline:hover { background: #fff; color: var(--colorPrimary, #0a29ff); }
+
+/* ---------- Product reviews ---------- */
+.reviews-summary { display: grid; grid-template-columns: auto 1fr; gap: 24px 40px; align-items: center; padding: 20px; background: #f6f8fb; border-radius: 12px; margin-bottom: 24px; }
+.reviews-summary__score { text-align: center; display: grid; justify-items: center; gap: 4px; }
+.reviews-summary__score strong { font-size: 3rem; line-height: 1; color: var(--colorHeading, #000); }
+.reviews-bar { display: grid; grid-template-columns: 44px 1fr 28px; align-items: center; gap: 10px; font-size: 14px; margin: 4px 0; }
+.reviews-bar .fa-star { color: #f5a623; font-size: 11px; }
+.reviews-bar__track { height: 8px; background: #e3e7ee; border-radius: 99px; overflow: hidden; }
+.reviews-bar__fill { height: 100%; background: #f5a623; border-radius: 99px; }
+.review-form { border: 1px solid #e3e7ee; border-radius: 12px; padding: 20px; margin-bottom: 24px; }
+.star-input { display: inline-flex; flex-direction: row-reverse; gap: 4px; border: 0; padding: 0; }
+.star-input legend { float: none; width: 100%; }
+.star-input input { position: absolute; opacity: 0; pointer-events: none; }
+.star-input label { font-size: 26px; color: #d5d9e0; cursor: pointer; transition: color .15s; }
+.star-input label:hover, .star-input label:hover ~ label, .star-input input:checked ~ label { color: #f5a623; }
+.star-input input:focus-visible + label { outline: 2px solid var(--colorPrimary, #0a29ff); border-radius: 4px; }
+.review-item { display: flex; gap: 14px; padding: 16px 0; border-top: 1px solid #eef0f4; }
+.review-item__avatar { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; flex-shrink: 0; }
+.review-item__badge { font-size: 12px; color: #15803d; background: #dcfce7; padding: 2px 8px; border-radius: 99px; }
+@media (max-width: 575.98px) { .reviews-summary { grid-template-columns: 1fr; } }
+.review-form label[for="review-comment"] { display: block; margin-bottom: 6px; }
+.review-form .star-input { display: flex; width: max-content; }
